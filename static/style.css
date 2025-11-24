@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.85)),
+                url('/static/Logo.jpg') center/cover fixed;
+    min-height: 100vh;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* ==================== LOGIN SCREEN - LEFT ALIGNED, SHIFTED CENTER ==================== */
+.login-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    padding-left: translateX(150%); /* Shifted from extreme left */
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: fadeInLeft 0.8s ease-out;
+}
+
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.login-card h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.login-card input,
+.login-card button {
+    width: 100%;
+    padding: 16px 20px;
+    margin: 12px 0;
+    border-radius: 14px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.login-card input {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+}
+
+.login-card input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.login-card button {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.error {
+    background: #e74c3c;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+.hint {
+    margin-top: 20px;
+    color: #a8e6cf;
+    font-size: 0.9rem;
+}
+
+/* ==================== MAIN PORTAL ==================== */
+.portal {
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 20px 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.user-info a {
+    color: #ff6b6b;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 14px 28px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* Sections & Cards */
+.section {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #ccd6f6;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.grid-form input,
+.grid-form select {
+    padding: 16px 18px;
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 14px;
+    color: white !important;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.grid-form select option {
+    background: #1a1a2e !important;
+    color: white !important;
+}
+
+.grid-form input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.grid-form input:focus,
+.grid-form select:focus {
+    outline: none;
+    background: rgba(255,255,255,0.25) !important;
+    transform: scale(1.02);
+    border-color: #667eea;
+}
+
+.grid-form button {
+    padding: 16px 30px;
+    background: linear-gradient(135deg, #51cf66, #40b356);
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    grid-column: 1 / -1;
+}
+
+.grid-form button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(81, 207, 102, 0.4);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+th {
+    background: rgba(255,255,255,0.15);
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* Action Buttons */
+.return-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.return-btn:hover {
+    background: #c0392b;
+}
+
+/* IT SUPPORT FAB */
+.it-fab {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 18px 26px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 12px 35px rgba(102,126,234,0.5);
+    cursor: pointer;
+    z-index: 999;
+    transition: all 0.3s;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.it-fab:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.it-panel {
+    position: fixed;
+    bottom: 100px;
+    right: 28px;
+    width: 360px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    z-index: 1000;
+    overflow: hidden;
+    transform: translateY(30px) scale(0.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.it-panel.show {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.panel-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.panel-close:hover {
+    background: rgba(255,255,255,0.3);
+    transform: rotate(90deg);
+}
+
+.it-btn-green {
+    background: #51cf66;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin: 12px 0;
+}
+
+.it-btn-purple {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin: 12px 0;
+}
+
+.it-panel-logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+    transition: all 0.4s ease;
+}
+
+.it-panel-logo:hover {
+    transform: scale(1.1) rotate(8deg);
+    border-color: #667eea;
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-container { padding-left: 20px; justify-content: center; }
+    .grid-form { grid-template-columns: 1fr; }
+    header { flex-direction: column; text-align: center; gap: 15px; }
+    .it-fab { bottom: 20px; right: 20px; padding: 16px 20px; font-size: 0.95rem; }
+    .it-panel { width: 300px; right: 20px; }
+}
